@@ -3,8 +3,8 @@ import { useAuth } from "../auth/auth";
 import { useNavigate, Link } from "react-router-dom";
 
 export default function LoginPage() {
-  const { login } = useAuth;
-  const navigate = useNavigate;
+  const { login } = useAuth();
+  const navigate = useNavigate();
 
   const [email, setEmail] = useState(" ");
   const [password, setPassword] = useState(" ");
