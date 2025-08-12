@@ -12,9 +12,11 @@ export default function ProductPage() {
       .catch(() => setProducts([]));
   }, []);
   return (
-    <div>
-      <h2>Products</h2>
-      {products.length == 0 && <div>no products yet</div>}
+    <div className="productPageDiv">
+      <h2 className="productPageName">Products</h2>
+      {products.length == 0 && (
+        <div className="productPageEmpty">no products yet</div>
+      )}
       {products.map((products) => (
         <SingleProduct key={products.productId} product={products} />
       ))}

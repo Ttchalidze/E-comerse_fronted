@@ -6,7 +6,7 @@ export async function getAllProducts(): Promise<Product[]> {
   return response.data;
 }
 
-export async function getMyProducts(): Promise<Product[]> {
+export async function getUserProducts(): Promise<Product[]> {
   const response = await api.get("/products/seller");
   return response.data;
 }
