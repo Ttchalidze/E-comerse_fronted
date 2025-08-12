@@ -20,7 +20,7 @@ export default function LoginPage() {
   return (
     <div className="loginDiv">
       <h2 className="loginName">Login</h2>
-      <form onSubmit={onSubmitEvent}>
+      <form onSubmit={onSubmitEvent} className="loginForm">
         <input
           className="loginEmailInput"
           placeholder="email"
