@@ -23,7 +23,7 @@ export default function cartPage() {
     await loadCartWithProducts();
   }
 
-  async function decreaseQuantity(productId: string) {
+  async function quantityDecrease(productId: string) {
     const currentItem = cartItems.find((item) => item.productId === productId);
     if (!currentItem) return;
 
@@ -67,4 +67,38 @@ export default function cartPage() {
     );
   }
   const totalPrice = claculator();
+  return (
+    <div>
+      <h2>Cart</h2>
+      {cartItems.length === 0 && <div>Empty cart</div>}
+      <ul>
+        {cartItems.map((item) => {
+          const product = findProduct(item.productId);
+          return (
+            <li key={item.productId}>
+              {product ? product.name : item.productId} — quantity{" "}
+              {item.quantity}{" "}
+              <button onClick={() => quantityDecrease(item.productId)}>
+                -
+              </button>
+              <button onClick={() => quantityIncrease(item.productId)}>
+                +
+              </button>{" "}
+              <button
+                onClick={() =>
+                  deleteFromCart(item.productId).then(loadCartWithProducts)
+                }
+              >
+                Remove
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      <div>
+        <b>Total: ${totalPrice.toFixed(2)}</b>
+      </div>
+      <button onClick={onCheckout}>Checkout</button>
+    </div>
+  );
 }

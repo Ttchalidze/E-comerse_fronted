@@ -3,7 +3,7 @@ import { Product } from "../types";
 import { deleteProduct, getUserProducts } from "../api/products";
 import { Link, useNavigate } from "react-router-dom";
 
-export default function userProductPage() {
+export default function UserProductListing() {
   const [userProducts, setUserProducts] = useState<Product[]>([]);
   const navigate = useNavigate();
 
