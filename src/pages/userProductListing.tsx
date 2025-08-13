@@ -25,29 +25,31 @@ export default function userProductPage() {
 
   // to create new prodict listing
   async function onNewProductClick() {
-    navigate("/my-products/new");
+    navigate("/user-products/new");
   }
 
   return (
-    <div className="userProductsDiv">
-      <h2 className="userProductsName">My Products</h2>
+    <div className="userProductListingDiv">
+      <h2 className="userProductListingName">My Products</h2>
       <button
         onClick={onNewProductClick}
-        className="userProductNewProductListing"
+        className="userProductListingNewProduct"
       >
         New Product
       </button>
       {userProducts.length === 0 && (
-        <div className="userProductsNoProduct">You have no products yet.</div>
+        <div className="userProductListingNoProduct">
+          You have no products yet.
+        </div>
       )}
-      <ul className="userProductUL">
+      <ul className="userProductListingUL">
         {userProducts.map((product) => (
-          <li key={product.productId} className="userProductLi">
+          <li key={product.productId} className="userProductListingLi">
             <b>{product.name}</b>-${product.price}{" "}
-            <Link to={`/my-products/${product.productId}/edit`}>Edit</Link>{" "}
+            <Link to={`/user-products/${product.productId}/edit`}>Edit</Link>{" "}
             <button
               onClick={() => onDeleteClick(product.productId)}
-              className="userProductDeleteButton"
+              className="userProductListingDeleteButton"
             >
               Delete
             </button>
