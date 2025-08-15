@@ -1,17 +1,17 @@
 import { api } from "../axios/axiosClient";
 import type { Order, Product, User } from "../types";
 
-export async function adminFetchUsers(): Promise<User[]> {
+export async function adminGetUsers(): Promise<User[]> {
   const response = await api.get("/admin/users");
   return response.data;
 }
 
-export async function adminFetchProducts(): Promise<Product[]> {
+export async function adminGetProducts(): Promise<Product[]> {
   const response = await api.get("/admin/products");
   return response.data;
 }
 
-export async function adminFetchOrders(): Promise<Order[]> {
+export async function adminGetOrders(): Promise<Order[]> {
   const response = await api.get("/admin/orders");
   return response.data;
 }

@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { getAllProducts } from "../api/products";
 import { Product } from "../types";
-import SingleProduct from "../components/singleProduct";
 
 export default function ProductPage() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -12,14 +11,16 @@ export default function ProductPage() {
       .catch(() => setProducts([]));
   }, []);
   return (
-    <div className="productPageDiv">
-      <h2 className="productPageName">Products</h2>
-      {products.length == 0 && (
-        <div className="productPageEmpty">no products yet</div>
-      )}
-      {products.map((products) => (
-        <SingleProduct key={products.productId} product={products} />
-      ))}
+    <div>
+      <h2>Products</h2>
+      {products.length === 0 && <div>No products yet.</div>}
+      <ul>
+        {products.map((product) => (
+          <li key={product.productId}>
+            <b>{product.name}</b> — ${product.price}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

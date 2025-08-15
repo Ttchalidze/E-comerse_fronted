@@ -22,12 +22,13 @@ export default function LoginPage() {
       <h2 className="loginName">Login</h2>
       <form onSubmit={onSubmitEvent} className="loginForm">
         <input
-          className="loginEmailInput"
+          className="loginInput"
           placeholder="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
         <input
+          className="loginInput"
           placeholder="password"
           type="password"
           value={password}

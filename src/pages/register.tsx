@@ -20,25 +20,25 @@ export default function RegisterPage() {
   return (
     <div className="registerDiv">
       <h2 className="registerName">Register</h2>
-      <form onSubmit={onRegisterSubmint}>
+      <form onSubmit={onRegisterSubmint} className="registerForms">
         <input
-          className="registerName"
+          className="registerInput"
           placeholder="name"
           value={name}
-          onChange={(e) => setName(e.target.value)}
+          onChange={(event) => setName(event.target.value)}
         />
         <input
-          className="registerEmail"
+          className="registerInput"
           placeholder="email"
           value={email}
-          onChange={(e) => setName(e.target.value)}
+          onChange={(event) => setName(event.target.value)}
         />
         <input
-          className="registerPassword"
+          className="registerInput"
           placeholder="password"
           type="password"
           value={password}
-          onChange={(e) => setName(e.target.value)}
+          onChange={(event) => setName(event.target.value)}
         />
         <button type="submit" className="registerButton">
           Create Accaunt

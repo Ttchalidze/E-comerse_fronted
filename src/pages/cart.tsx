@@ -4,7 +4,7 @@ import { addToCart, getCart, deleteFromCart, saveCart } from "../api/cart";
 import { getAllProducts } from "../api/products";
 import { createOrder } from "../api/orders";
 
-export default function cartPage() {
+export default function CartPage() {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [allProducts, setAllProducts] = useState<Product[]>([]);
 
@@ -67,24 +67,32 @@ export default function cartPage() {
     );
   }
   const totalPrice = claculator();
+
   return (
-    <div>
-      <h2>Cart</h2>
+    <div className="cartDiv">
+      <h2 className="cartH2">Cart</h2>
       {cartItems.length === 0 && <div>Empty cart</div>}
-      <ul>
+      <ul className="cartUl">
         {cartItems.map((item) => {
           const product = findProduct(item.productId);
           return (
-            <li key={item.productId}>
+            <li key={item.productId} className="cartLi">
               {product ? product.name : item.productId} — quantity{" "}
               {item.quantity}{" "}
-              <button onClick={() => quantityDecrease(item.productId)}>
+              <button
+                className="cartLi-Button"
+                onClick={() => quantityDecrease(item.productId)}
+              >
                 -
               </button>
-              <button onClick={() => quantityIncrease(item.productId)}>
+              <button
+                className="cartli+Button"
+                onClick={() => quantityIncrease(item.productId)}
+              >
                 +
               </button>{" "}
               <button
+                className="cartRemoveButton"
                 onClick={() =>
                   deleteFromCart(item.productId).then(loadCartWithProducts)
                 }
@@ -95,10 +103,12 @@ export default function cartPage() {
           );
         })}
       </ul>
-      <div>
+      <div className="cartTotalDiv">
         <b>Total: ${totalPrice.toFixed(2)}</b>
       </div>
-      <button onClick={onCheckout}>Checkout</button>
+      <button className="cartCheckoutButton" onClick={onCheckout}>
+        Checkout
+      </button>
     </div>
   );
 }

@@ -7,7 +7,9 @@ import UserProductListing from "./pages/userProductListing";
 import UserProductEdit from "./pages/userProductsEdit";
 import CartPage from "./pages/cart";
 import { useAuth, AuthProvider } from "./auth/auth";
-import ProtectedRoute from "./components/protectedroute";
+import ProtectedRoute from "./components/protectedRoute";
+import AdminPage from "./components/admin";
+import ProfilePage from "./components/profile";
 
 export default function App() {
   const { token } = useAuth();
@@ -57,12 +59,11 @@ export default function App() {
             </ProtectedRoute>
           }
         />
-        {/* 
         <Route
           path="/profile"
           element={
             <ProtectedRoute>
-              <Profile />
+              <ProfilePage />
             </ProtectedRoute>
           }
         />
@@ -70,10 +71,10 @@ export default function App() {
           path="/admin"
           element={
             <ProtectedRoute>
-              <Admin />
+              <AdminPage />
             </ProtectedRoute>
           }
-        />*/}
+        />
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>
     </>

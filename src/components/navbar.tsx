@@ -17,7 +17,7 @@ export default function Navbar() {
       {" | "}
       {token ? (
         <>
-          <Link to="/my-products" className="navbarlinks">
+          <Link to="/user-products" className="navbarlinks">
             My Products
           </Link>
           {" | "}

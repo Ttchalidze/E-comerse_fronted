@@ -3,7 +3,7 @@ import { Product } from "../types";
 import { addNewProduct, getUserProducts, updateProduct } from "../api/products";
 import { useNavigate, useParams } from "react-router-dom";
 
-export default function userProductEdit() {
+export default function UserProductEdit() {
   const { productId } = useParams();
   const navigate = useNavigate();
   const isEdit = Boolean(productId);
