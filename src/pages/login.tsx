@@ -19,7 +19,7 @@ export default function LoginPage() {
 
   return (
     <div className="loginDiv">
-      <h2 className="loginName">Login</h2>
+      <h2 className="loginH2">Login</h2>
       <form onSubmit={onSubmitEvent} className="loginForm">
         <input
           className="loginInput"

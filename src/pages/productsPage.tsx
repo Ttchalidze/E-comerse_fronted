@@ -11,12 +11,14 @@ export default function ProductPage() {
       .catch(() => setProducts([]));
   }, []);
   return (
-    <div>
-      <h2>Products</h2>
-      {products.length === 0 && <div>No products yet.</div>}
-      <ul>
+    <div className="productsPageDib">
+      <h2 className="productsPageH2">Products</h2>
+      {products.length === 0 && (
+        <div className="productsPageNoProducts">No products yet.</div>
+      )}
+      <ul className="productsPageUl">
         {products.map((product) => (
-          <li key={product.productId}>
+          <li key={product.productId} className="productsPageLi">
             <b>{product.name}</b> — ${product.price}
           </li>
         ))}

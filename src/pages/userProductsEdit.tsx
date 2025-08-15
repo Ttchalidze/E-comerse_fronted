@@ -36,7 +36,7 @@ export default function UserProductEdit() {
 
   return (
     <div className="userProductDiv">
-      <h2 className="userProductName">{isEdit ? "Edit" : "New"}</h2>
+      <h2 className="userProductH2">{isEdit ? "Edit" : "New"}</h2>
       <form onSubmit={onUserSubmitEvent} className="userProductForm">
         <input
           className="userProductName"

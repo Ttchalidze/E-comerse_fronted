@@ -13,12 +13,12 @@ export default function SingleProduct({ product }: { product: Product }) {
     await addToCart(product.productId, 1);
   }
   return (
-    <div className="productDiv">
-      <h2 className="productName">{product.name}</h2>
-      <div className="productPrice">Price:${product.price}</div>
+    <div className="singleProductDiv">
+      <h2 className="singleProductH2">{product.name}</h2>
+      <div className="singleProductPrice">Price:${product.price}</div>
       {product.description}&&
-      <p className="productParagraph">{product.description}</p>
-      <button onClick={onAddToCartClick} className="productButton">
+      <p className="singleProductParagraph">{product.description}</p>
+      <button onClick={onAddToCartClick} className="singleProductButton">
         Add to Cart
       </button>
     </div>

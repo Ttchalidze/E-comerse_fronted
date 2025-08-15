@@ -30,7 +30,7 @@ export default function UserProductListing() {
 
   return (
     <div className="userProductListingDiv">
-      <h2 className="userProductListingName">My Products</h2>
+      <h2 className="userProductListingH2">My Products</h2>
       <button
         onClick={onNewProductClick}
         className="userProductListingNewProduct"

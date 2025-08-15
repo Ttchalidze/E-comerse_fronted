@@ -51,7 +51,7 @@ export default function ProfilePage() {
           className="profileInput"
           onChange={(e) => setPhone(e.target.value)}
         />
-        <button type="submit" className="profilSubmitButton">
+        <button type="submit" className="profileSubmitButton">
           Save
         </button>
       </form>

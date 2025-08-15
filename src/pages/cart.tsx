@@ -80,13 +80,13 @@ export default function CartPage() {
               {product ? product.name : item.productId} — quantity{" "}
               {item.quantity}{" "}
               <button
-                className="cartLi-Button"
+                className="cartLiButton"
                 onClick={() => quantityDecrease(item.productId)}
               >
                 -
               </button>
               <button
-                className="cartli+Button"
+                className="cartLiButton"
                 onClick={() => quantityIncrease(item.productId)}
               >
                 +
